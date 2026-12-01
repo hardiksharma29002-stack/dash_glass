@@ -1,0 +1,47 @@
+.problemSection {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.statements {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .statements {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.item {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.stat {
+  font-size: var(--text-small);
+  color: var(--muted);
+  padding-top: var(--space-2);
+}
+
+.statLink {
+  color: var(--ink);
+  font-weight: 500;
+}
