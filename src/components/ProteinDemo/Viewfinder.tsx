@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { PlateSpec } from '../../data/nutrition';
+import { PLATES, type PlateSpec } from '../../data/nutrition';
 import type { PlateAnalysis } from '../../echo/types';
 import type { DemoState } from '../../hooks/useTimeline';
 import { DetectionPin } from './DetectionPin';
@@ -14,6 +14,7 @@ interface ViewfinderProps {
   debugMode: boolean;
   caption: string;
   chipLabel: string;
+  onStartDemo: () => void;
 }
 
 const PHASE_ORDER: Record<DemoState, number> = {
@@ -38,7 +39,8 @@ export function Viewfinder({
   reducedMotion,
   debugMode,
   caption,
-  chipLabel
+  chipLabel,
+  onStartDemo
 }: ViewfinderProps) {
   const [imgError, setImgError] = useState(false);
 
@@ -51,9 +53,33 @@ export function Viewfinder({
   const showScan = !reducedMotion && phase === 'analyse' && !imgError;
   const showFlash = !reducedMotion && phase === 'capture' && elapsedMs < 2360 && !imgError;
   const showPins = (step >= 5 || debugMode) && !imgError;
+  const altPlate = PLATES[plate.id === 'poha-eggs' ? 'plain-poha' : 'poha-eggs'];
+  const warmAltPlate = step >= 5 && !imgError;
 
   return (
     <div className={styles.stage} data-phase={phase}>
+      {warmAltPlate && (
+        <picture aria-hidden="true" className={styles.preloadHidden}>
+          <source
+            type="image/avif"
+            srcSet={`${altPlate.thumb.replace('.webp', '.avif')} 480w, ${altPlate.photo.replace('.webp', '-768.avif')} 768w, ${altPlate.photo.replace('.webp', '-1024.avif')} 1024w, ${altPlate.photo.replace('.webp', '.avif')} 1600w`}
+            sizes="(min-width: 768px) 520px, 92vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={`${altPlate.thumb} 480w, ${altPlate.photo.replace('.webp', '-768.webp')} 768w, ${altPlate.photo.replace('.webp', '-1024.webp')} 1024w, ${altPlate.photo} 1600w`}
+            sizes="(min-width: 768px) 520px, 92vw"
+          />
+          <img
+            src={altPlate.photo}
+            alt=""
+            width={1600}
+            height={2000}
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      )}
       {imgError ? (
         <div className={styles.photoFallback} role="img" aria-label={plate.alt}>
           <div>
@@ -68,21 +94,21 @@ export function Viewfinder({
         <picture>
           <source
             type="image/avif"
-            srcSet={`${plate.thumb.replace('.webp', '.avif')} 480w, ${plate.photo.replace('.webp', '-768.avif')} 768w, ${plate.photo.replace('.webp', '.avif')} 1600w`}
+            srcSet={`${plate.thumb.replace('.webp', '.avif')} 480w, ${plate.photo.replace('.webp', '-768.avif')} 768w, ${plate.photo.replace('.webp', '-1024.avif')} 1024w, ${plate.photo.replace('.webp', '.avif')} 1600w`}
             sizes="(min-width: 768px) 520px, 92vw"
           />
           <source
             type="image/webp"
-            srcSet={`${plate.thumb} 480w, ${plate.photo.replace('.webp', '-768.webp')} 768w, ${plate.photo} 1600w`}
+            srcSet={`${plate.thumb} 480w, ${plate.photo.replace('.webp', '-768.webp')} 768w, ${plate.photo.replace('.webp', '-1024.webp')} 1024w, ${plate.photo} 1600w`}
             sizes="(min-width: 768px) 520px, 92vw"
           />
           <img
-            key={plate.id}
             src={plate.photo}
             alt={plate.alt}
             width={1600}
             height={2000}
             loading="lazy"
+            decoding="async"
             className={styles.photo}
             onError={() => setImgError(true)}
           />
@@ -123,7 +149,14 @@ export function Viewfinder({
 
       <DetectionPin items={analysis.items} visible={showPins} debugMode={debugMode} />
 
-      {phase === 'idle' && <div className={styles.idleCaption}>{caption}</div>}
+      {phase === 'idle' && (
+        <button type="button" className={styles.idleCaption} onClick={onStartDemo}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3" />
+          </svg>
+          <span>{caption}</span>
+        </button>
+      )}
     </div>
   );
 }

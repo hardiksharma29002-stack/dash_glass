@@ -56,6 +56,7 @@ export const COPY = {
         title: 'Log the run without breaking stride',
         userText: '“Hey Echo, log 8K easy. Left knee tight. Remind me to foam roll tonight.”',
         echoText: 'Echo: “Logged. Reminder set for 9 pm.”',
+        phoneStatus: 'Run log saved · 8 km easy · Note: left knee tight',
         outcome: 'Outcome: no stopping, pace intact, tight knee noted before you shower.'
       },
       {
@@ -63,6 +64,7 @@ export const COPY = {
         title: 'Check your breakfast plate',
         userText: '“Hey Echo, tell me the protein in this.”',
         echoText: 'Snap your plate, hear the protein.',
+        phoneStatus: 'Breakfast log · ~18 g protein (15–21 g estimate)',
         outcome: 'Outcome: one still photo, spoken range in your ear, meal logged automatically.',
         linkHref: '#demo',
         linkLabel: 'See the plate demo'
@@ -72,6 +74,7 @@ export const COPY = {
         title: 'Recovery nudge on your phone',
         userText: 'Phone notification from morning run log',
         echoText: '“Time to foam roll that knee. Ten minutes.”',
+        phoneStatus: 'Reminder fired · 10 min left-knee foam roll',
         outcome: 'Outcome: morning training details still show up when recovery happens.'
       }
     ]
@@ -161,7 +164,7 @@ export const COPY = {
       },
       {
         q: 'Will it fit me?',
-        a: `The wayfarer frame is ${PRODUCT_FACTS.frameWidthMm.value} mm wide and suits medium to large faces best.`
+        a: `The ${PRODUCT_FACTS.frameDimensions.value}. ${PRODUCT_FACTS.frameFit.value}.`
       }
     ]
   },
@@ -198,6 +201,14 @@ export const COPY = {
       {
         label: 'Payment',
         value: PRODUCT_FACTS.paymentMethod.value
+      },
+      {
+        label: 'In the box',
+        value: PRODUCT_FACTS.inTheBox.value
+      },
+      {
+        label: 'Fit',
+        value: `${PRODUCT_FACTS.frameWidthMm.value} mm wayfarer · ${PRODUCT_FACTS.frameFit.value.toLowerCase()}`
       }
     ],
     note: 'Demo only. No payment is taken and no order is placed.',

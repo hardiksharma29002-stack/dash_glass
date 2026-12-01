@@ -56,11 +56,13 @@ test.describe('Dash Echo for Runners — Compliance & QA', () => {
     expect(heroTrustBox).not.toBeNull();
     expect(heroTrustBox!.y + heroTrustBox!.height).toBeLessThanOrEqual(844);
 
-    // Hero slide 1 image loaded cleanly
-    const slide1Loaded = await page
-      .locator('figure[aria-label="Slide 1 of 7"] img')
-      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
-    expect(slide1Loaded).toBe(true);
+    // Hero slide 1..7 images all loaded eagerly so clicks are instant
+    for (let i = 1; i <= 7; i++) {
+      const slideLoaded = await page
+        .locator(`figure[aria-label="Slide ${i} of 7"] img`)
+        .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+      expect(slideLoaded, `Slide ${i} failed to load eagerly`).toBe(true);
+    }
 
     // Deep link preserves UTM params
     await page.locator('a[href="#demo"]').click();
@@ -131,6 +133,7 @@ test.describe('Dash Echo for Runners — Compliance & QA', () => {
 
     const dialog = page.getByRole('dialog', { name: 'Demo checkout' });
     await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('In the box');
     await expect(dialog.locator('input')).toHaveCount(0);
 
     await page.keyboard.press('Escape');
@@ -183,6 +186,12 @@ test.describe('Dash Echo for Runners — Compliance & QA', () => {
     await page.goto('/?debug=1');
     await expect(page.locator('#demo')).toContainText('mock adapter');
     await expect(page.locator('#demo')).toContainText('Debug box calibration');
+
+    // Interactive DayBeat selection shows saved phone payload
+    const dayBeat9pm = page.locator('#day button', { hasText: '9:00 pm' });
+    await dayBeat9pm.click();
+    await expect(dayBeat9pm).toHaveAttribute('aria-pressed', 'true');
+    await expect(dayBeat9pm).toContainText('Reminder fired');
   });
 
   test('theme persistence, storage blocked fallback, reduced motion, and blocked images fallback', async ({ page }) => {

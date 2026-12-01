@@ -74,7 +74,8 @@ export function Slider() {
                 alt=""
                 width={72}
                 height={90}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading="eager"
+                decoding="async"
                 className={styles.thumbImg}
               />
             </button>
@@ -120,13 +121,23 @@ export function Slider() {
                           sizes="(min-width: 768px) 480px, 72vw"
                         />
                         <img
+                          ref={
+                            index === 0
+                              ? (el) => {
+                                  if (el) el.fetchPriority = 'high';
+                                }
+                              : undefined
+                          }
                           src={`/images/dash/${slide.key}-1024.webp`}
                           alt={slide.alt}
                           width={1024}
                           height={1024}
-                          loading={index === 0 ? 'eager' : 'lazy'}
+                          loading="eager"
                           decoding={index === 0 ? 'sync' : 'async'}
                           className={styles.slideImg}
+                          onLoad={(e) => {
+                            e.currentTarget.decode?.().catch(() => {});
+                          }}
                           onError={() => setBrokenSlides((prev) => ({ ...prev, [slide.id]: true }))}
                         />
                       </picture>

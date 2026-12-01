@@ -48,14 +48,26 @@ async function optimiseFoodImages() {
   await plateACrop
     .clone()
     .resize(1600, 2000)
-    .webp({ quality: 80 })
+    .webp({ quality: 76 })
     .toFile(path.join(FOOD_OUT_DIR, 'plate-poha-eggs.webp'));
 
   await plateACrop
     .clone()
     .resize(1600, 2000)
-    .avif({ quality: 62 })
+    .avif({ quality: 54 })
     .toFile(path.join(FOOD_OUT_DIR, 'plate-poha-eggs.avif'));
+
+  await plateACrop
+    .clone()
+    .resize(1024, 1280)
+    .webp({ quality: 76 })
+    .toFile(path.join(FOOD_OUT_DIR, 'plate-poha-eggs-1024.webp'));
+
+  await plateACrop
+    .clone()
+    .resize(1024, 1280)
+    .avif({ quality: 56 })
+    .toFile(path.join(FOOD_OUT_DIR, 'plate-poha-eggs-1024.avif'));
 
   await plateACrop
     .clone()
@@ -96,14 +108,26 @@ async function optimiseFoodImages() {
   await plateBCrop
     .clone()
     .resize(1600, 2000)
-    .webp({ quality: 80 })
+    .webp({ quality: 74 })
     .toFile(path.join(FOOD_OUT_DIR, 'plate-plain-poha.webp'));
 
   await plateBCrop
     .clone()
     .resize(1600, 2000)
-    .avif({ quality: 62 })
+    .avif({ quality: 50 })
     .toFile(path.join(FOOD_OUT_DIR, 'plate-plain-poha.avif'));
+
+  await plateBCrop
+    .clone()
+    .resize(1024, 1280)
+    .webp({ quality: 74 })
+    .toFile(path.join(FOOD_OUT_DIR, 'plate-plain-poha-1024.webp'));
+
+  await plateBCrop
+    .clone()
+    .resize(1024, 1280)
+    .avif({ quality: 52 })
+    .toFile(path.join(FOOD_OUT_DIR, 'plate-plain-poha-1024.avif'));
 
   await plateBCrop
     .clone()

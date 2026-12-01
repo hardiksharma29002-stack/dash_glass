@@ -15,6 +15,7 @@ interface ControlsProps {
   onReplay: () => void;
   onListen: () => void;
   onTogglePlate: () => void;
+  onPrefetchAltPlate?: () => void;
 }
 
 export function Controls({
@@ -29,7 +30,8 @@ export function Controls({
   onResume,
   onReplay,
   onListen,
-  onTogglePlate
+  onTogglePlate,
+  onPrefetchAltPlate
 }: ControlsProps) {
   let primaryLabel: string = COPY.demo.controls.play;
   let primaryHandler = onPlay;
@@ -66,7 +68,13 @@ export function Controls({
         </button>
       )}
 
-      <button type="button" className={styles.btn} onClick={onTogglePlate}>
+      <button
+        type="button"
+        className={styles.btn}
+        onClick={onTogglePlate}
+        onMouseEnter={onPrefetchAltPlate}
+        onFocus={onPrefetchAltPlate}
+      >
         {activePlateId === 'poha-eggs'
           ? COPY.demo.controls.switchToLow
           : COPY.demo.controls.switchToMain}

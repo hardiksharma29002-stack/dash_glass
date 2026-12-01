@@ -3,6 +3,19 @@
   gap: var(--space-8);
 }
 
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.hint {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
 .timeline {
   position: relative;
   display: grid;
@@ -75,13 +88,30 @@
   font-size: var(--text-h3);
 }
 
-.notif {
+.notifBtn {
+  width: 100%;
+  text-align: left;
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
   border-radius: var(--radius-card);
   background-color: var(--surface);
   border: 1px solid var(--line);
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.notifBtn:hover {
+  border-color: var(--muted);
+}
+
+.notifBtn:active {
+  transform: scale(0.99);
+}
+
+.notifBtnActive {
+  border-color: var(--accent);
 }
 
 .notifHeader {
@@ -101,6 +131,14 @@
 .notifEcho {
   font-size: var(--text-small);
   color: var(--muted);
+}
+
+.phoneState {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .outcome {

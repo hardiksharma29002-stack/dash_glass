@@ -87,6 +87,11 @@ export const PRODUCT_FACTS = {
     sourceUrl: ECHO_URL,
     checkedOn: CHECKED_ON
   },
+  inTheBox: {
+    value: 'Glasses, magnetic cable, cleaning cloth, guidebook',
+    sourceUrl: ECHO_URL,
+    checkedOn: CHECKED_ON
+  },
   shippingSpeed: {
     value: 'Ships in 24 hrs',
     sourceUrl: ECHO_URL,

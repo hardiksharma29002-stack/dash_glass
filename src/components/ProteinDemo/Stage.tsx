@@ -72,6 +72,16 @@ export function Stage() {
   const hasAutoPlayedRef = useRef(false);
   const autoPausedRef = useRef(false);
   const performedActionForRunRef = useRef(false);
+  const prefetchedPlatesRef = useRef<Record<string, boolean>>({});
+
+  const prefetchAltPlate = useCallback(() => {
+    const nextId: PlateSpec['id'] = plateId === 'poha-eggs' ? 'plain-poha' : 'poha-eggs';
+    if (prefetchedPlatesRef.current[nextId]) return;
+    prefetchedPlatesRef.current[nextId] = true;
+    const target = PLATES[nextId].photo.replace('.webp', '-1024.webp');
+    const img = new Image();
+    img.src = target;
+  }, [plateId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -227,6 +237,13 @@ export function Stage() {
 
   const showToast = effectivePhase === 'action' || effectivePhase === 'done' || reducedMotion;
 
+  const ioFlow = [
+    { id: 'voice', label: '1. Voice in', active: ['wake', 'listen', 'capture', 'analyse', 'detect', 'answer', 'reply', 'action', 'done'].includes(effectivePhase) },
+    { id: 'still', label: '2. 1 still frame', active: ['capture', 'analyse', 'detect', 'answer', 'reply', 'action', 'done'].includes(effectivePhase) },
+    { id: 'audio', label: '3. Open-ear reply', active: ['reply', 'action', 'done'].includes(effectivePhase) },
+    { id: 'phone', label: '4. Phone log', active: ['action', 'done'].includes(effectivePhase) }
+  ];
+
   return (
     <section
       id="demo"
@@ -255,9 +272,22 @@ export function Stage() {
               debugMode={debugMode}
               caption={COPY.demo.idleCaption}
               chipLabel={COPY.demo.photoChip}
+              onStartDemo={timeline.play}
             />
 
             <div className={styles.panel}>
+              <ol className={styles.ioStrip} aria-label="Echo hardware flow">
+                {ioFlow.map((step) => (
+                  <li
+                    key={step.id}
+                    className={`${styles.ioStep} ${step.active ? styles.ioStepActive : ''}`}
+                  >
+                    <span className={styles.ioDot} aria-hidden="true" />
+                    <span>{step.label}</span>
+                  </li>
+                ))}
+              </ol>
+
               <ReplyBubble
                 userLine={COPY.demo.userLine}
                 echoReply={echoReply}
@@ -289,6 +319,7 @@ export function Stage() {
                 onReplay={handleManualReplay}
                 onListen={handleListen}
                 onTogglePlate={handleTogglePlate}
+                onPrefetchAltPlate={prefetchAltPlate}
               />
 
               {reducedMotion && (

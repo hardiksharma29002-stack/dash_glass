@@ -14,6 +14,15 @@
   object-fit: cover;
 }
 
+.preloadHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .photoFallback {
   display: grid;
   place-items: center;
@@ -200,11 +209,27 @@
   left: 16px;
   right: 16px;
   bottom: 16px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: var(--radius-btn);
+  border: 1px solid var(--overlay-line);
   background-color: var(--overlay-scrim);
   color: var(--stage-dark-ink);
   font-size: var(--text-small);
-  font-weight: 500;
-  text-align: center;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out);
+}
+
+.idleCaption:hover {
+  border-color: var(--overlay-ink);
+}
+
+.idleCaption:active {
+  transform: scale(0.985);
 }
