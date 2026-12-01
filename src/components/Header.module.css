@@ -1,0 +1,59 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.logo {
+  height: 22px;
+  width: auto;
+}
+
+.logoDark {
+  display: none;
+}
+
+:global([data-theme='dark']) .logoLight {
+  display: none;
+}
+
+:global([data-theme='dark']) .logoDark {
+  display: block;
+}
+
+.context {
+  display: none;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--muted);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--line);
+}
+
+@media (min-width: 480px) {
+  .context {
+    display: inline;
+  }
+}
