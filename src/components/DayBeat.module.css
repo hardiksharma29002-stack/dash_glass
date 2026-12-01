@@ -1,0 +1,121 @@
+.sectionInner {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--line);
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--space-6) 0 0 0;
+  }
+
+  .timeline::before {
+    left: 0;
+    right: 0;
+    top: 7px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+.beat {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.dot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 3px solid var(--accent);
+}
+
+@media (min-width: 768px) {
+  .dot {
+    left: 0;
+    top: -24px;
+  }
+}
+
+.time {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: var(--text-h3);
+}
+
+.notif {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.notifHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.notifUser {
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+
+.notifEcho {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.outcome {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.demoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
