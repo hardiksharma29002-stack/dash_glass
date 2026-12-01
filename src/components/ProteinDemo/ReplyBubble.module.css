@@ -1,0 +1,35 @@
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.bubble {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  display: grid;
+  gap: var(--space-2);
+  min-height: 76px;
+}
+
+.bubbleEcho {
+  background-color: var(--stage);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.text {
+  font-size: var(--text-body);
+  line-height: 1.45;
+  color: var(--ink);
+  min-height: 1.5em;
+}
