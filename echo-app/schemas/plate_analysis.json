@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dashglasses.com/echo-app/schemas/plate_analysis.json",
+  "title": "PlateAnalysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items", "totalProteinG", "rangeG", "confidence"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "grams", "proteinG", "box"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "grams": { "type": "number", "minimum": 0 },
+          "proteinG": { "type": "number", "minimum": 0 },
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y", "w", "h"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1 },
+              "y": { "type": "number", "minimum": 0, "maximum": 1 },
+              "w": { "type": "number", "minimum": 0, "maximum": 1 },
+              "h": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "totalProteinG": { "type": "number", "minimum": 0 },
+    "rangeG": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "notes": { "type": "string" }
+  }
+}

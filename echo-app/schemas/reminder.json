@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dashglasses.com/echo-app/schemas/reminder.json",
+  "title": "ReminderAction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "at", "text"],
+  "properties": {
+    "type": { "const": "reminder" },
+    "at": { "type": "string", "minLength": 1 },
+    "text": { "type": "string", "minLength": 1, "maxLength": 160 }
+  }
+}
