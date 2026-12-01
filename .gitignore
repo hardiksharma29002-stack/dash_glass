@@ -3,5 +3,6 @@ dist/
 playwright-report/
 test-results/
 .cache/
+.vercel/
 *.local
 public/images/originals/
