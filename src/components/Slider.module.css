@@ -1,0 +1,236 @@
+.sliderRoot {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .sliderRoot {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+}
+
+.thumbRail {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .thumbRail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+.thumbBtn {
+  position: relative;
+  width: 72px;
+  aspect-ratio: 4 / 5;
+  padding: 4px;
+  border-radius: var(--radius-btn);
+  border: 2px solid var(--line);
+  background-color: var(--stage);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.thumbBtn:hover {
+  border-color: var(--muted);
+}
+
+.thumbBtnActive {
+  border-color: var(--accent);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.mainColumn {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stageFrame {
+  position: relative;
+  border-radius: var(--radius-stage);
+  background-color: var(--stage);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--stage);
+  height: clamp(248px, 37svh, 336px);
+  padding: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .slide {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: var(--space-5);
+  }
+}
+
+.slideDark {
+  background-color: var(--stage-dark);
+  color: var(--stage-dark-ink);
+}
+
+.mediaWrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mediaWrap picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.slideImg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.imgFallback {
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.slideCaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.slideDark .slideCaption {
+  color: var(--stage-dark-muted);
+}
+
+.controlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dotBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.dotPill {
+  display: block;
+  width: 24px;
+  height: 8px;
+  border-radius: var(--radius-chip);
+  background-color: var(--line);
+  transform-origin: center;
+  transform: scaleX(0.35);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+
+.dotBtn[aria-current='true'] .dotPill {
+  transform: scaleX(1);
+  background-color: var(--accent);
+}
+
+.navBtns {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .navBtns {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.navBtn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.navBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.navBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
